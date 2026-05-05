@@ -1,0 +1,9 @@
+function getNotesDistribution(students) {
+    return students
+        .flatMap(student => student.notes)
+        .filter(note => note >= 1 && note <= 5)
+        .reduce((acc, note) => {
+            acc[note] = (acc[note] || 0) + 1;
+            return acc;
+        }, {});
+}
